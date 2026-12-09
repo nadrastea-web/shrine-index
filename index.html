@@ -1,0 +1,500 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHRINE INDEX v3.1 // KINEMATICS 17.SYS</title>
+<style>
+@property --phi {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spinPhi {
+  to { --phi: 360deg; }
+}
+@keyframes floatScroll {
+  0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
+  50% { transform: translateY(-9px) rotate(0.5deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(22deg); }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier New', Courier, monospace;
+  color: #141923;
+  background-color: #f7f4eb;
+  background-image:
+    repeating-linear-gradient(17deg, rgba(14, 165, 233, 0.05) 0px, rgba(14, 165, 233, 0.05) 1px, transparent 1px, transparent 11px),
+    repeating-linear-gradient(-29deg, rgba(236, 72, 153, 0.045) 0px, rgba(236, 72, 153, 0.045) 1px, transparent 1px, transparent 13px),
+    repeating-linear-gradient(37deg, rgba(16, 185, 129, 0.045) 0px, rgba(16, 185, 129, 0.045) 1px, transparent 1px, transparent 17px),
+    repeating-linear-gradient(-53deg, rgba(99, 102, 241, 0.04) 0px, rgba(99, 102, 241, 0.04) 1px, transparent 1px, transparent 19px),
+    repeating-linear-gradient(-71deg, rgba(245, 158, 11, 0.04) 0px, rgba(245, 158, 11, 0.04) 1px, transparent 1px, transparent 23px),
+    repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(59, 130, 246, 0.22) 27px, rgba(59, 130, 246, 0.22) 28px),
+    linear-gradient(90deg, transparent 0px, transparent 42px, rgba(225, 29, 72, 0.35) 42px, rgba(225, 29, 72, 0.35) 44px, transparent 44px);
+}
+</style>
+</head>
+<body>
+<style>
+.hud-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: linear-gradient(90deg, #060913 0%, #0f172a 50%, #060913 100%);
+  color: #f8fafc;
+  padding: 10px 16px;
+  border-bottom: 3px solid #38bdf8;
+  box-shadow: 0 4px 18px rgba(2, 132, 199, 0.45);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.shrine-shell {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 68px 14px 40px 52px;
+}
+.scroll-rig {
+  width: 100%;
+  margin-bottom: 20px;
+  background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.2) 0%, transparent 38%),
+              radial-gradient(circle at 85% 25%, rgba(244, 114, 182, 0.2) 0%, transparent 40%),
+              linear-gradient(135deg, #090d16 0%, #172033 50%, #0b1120 100%);
+  border: 2px solid #38bdf8;
+  border-radius: 12px;
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.35), inset 0 0 20px rgba(244, 114, 182, 0.22);
+  color: #f8fafc;
+  animation: floatScroll 4.8s ease-in-out infinite;
+}
+.scroll-rig summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 12px;
+}
+.scroll-rig summary::-webkit-details-marker,
+.exam-drawer summary::-webkit-details-marker {
+  display: none;
+}
+.sparkle-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.spinor-orb {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: conic-gradient(from var(--phi), #0ea5e9, #ec4899, #10b981, #f59e0b, #6366f1, #0ea5e9);
+  padding: 6px;
+  animation: spinPhi 6s linear infinite;
+  box-shadow: 0 0 24px rgba(14, 165, 233, 0.6), 0 0 40px rgba(236, 72, 153, 0.4);
+}
+.chamfer-bar {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 16px;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 13px;
+  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+}
+.exam-drawer {
+  width: 100%;
+  margin-bottom: 16px;
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  box-shadow: 5px 5px 0px #0284c7;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 10px;
+}
+.code-scroll {
+  background: #090d16;
+  color: #38bdf8;
+  padding: 12px;
+  border-left: 4px solid #ec4899;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 11px;
+  line-height: 1.45;
+}
+</style>
+
+<header class="hud-header">
+  <div>
+    <span style="padding: 2px 7px; background: #ec4899; color: #ffffff; font-size: 11px; font-weight: bold;">TIER-B // GITHUB + NEKOWEB</span>
+    <strong style="color: #38bdf8; font-size: 13px; margin-left: 6px;">SHRINE INDEX v3.1 // KINEMATICS 17.SYS</strong>
+  </div>
+  <div style="font-size: 11px; color: #94a3b8;">
+    MOIRÉ: <strong style="color: #f472b6;">17°|-29°|37°|-53°|-71°</strong> &nbsp;|&nbsp; <strong style="color: #34d399;">@PROPERTY --PHI LIVE</strong>
+  </div>
+</header>
+
+<main class="shrine-shell">
+<details class="scroll-rig">
+  <summary>
+    <svg viewBox="0 0 720 185" width="100%" style="max-width: 720px; display: block; margin: 0 auto;">
+      <defs>
+        <linearGradient id="parchmentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#d6c7a9"/>
+          <stop offset="12%" stop-color="#fdf8e7"/>
+          <stop offset="50%" stop-color="#f5ebd6"/>
+          <stop offset="88%" stop-color="#fdf8e7"/>
+          <stop offset="100%" stop-color="#d6c7a9"/>
+        </linearGradient>
+        <linearGradient id="goldRoller" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="50%" stop-color="#eab308"/>
+          <stop offset="100%" stop-color="#854d0e"/>
+        </linearGradient>
+      </defs>
+      <polygon class="sparkle-star" points="48,18 52,32 66,36 52,40 48,54 44,40 30,36 44,32" fill="#fde047"/>
+      <polygon class="sparkle-star" style="animation-delay:0.5s" points="672,22 676,36 690,40 676,44 672,58 668,44 654,40 668,36" fill="#38bdf8"/>
+      <polygon class="sparkle-star" style="animation-delay:1.1s" points="36,128 40,140 52,144 40,148 36,160 32,148 20,144 32,140" fill="#f472b6"/>
+      <polygon class="sparkle-star" style="animation-delay:1.6s" points="684,126 688,138 700,142 688,146 684,158 680,146 668,142 680,138" fill="#34d399"/>
+      <circle class="sparkle-star" style="animation-delay:0.3s" cx="160" cy="14" r="3" fill="#fde047"/>
+      <circle class="sparkle-star" style="animation-delay:0.9s" cx="560" cy="14" r="3" fill="#38bdf8"/>
+      <circle class="sparkle-star" style="animation-delay:1.4s" cx="220" cy="172" r="3" fill="#f472b6"/>
+      <circle class="sparkle-star" style="animation-delay:1.9s" cx="500" cy="172" r="3" fill="#fde047"/>
+      <rect x="92" y="34" width="536" height="116" rx="4" fill="url(#parchmentGrad)" stroke="#b45309" stroke-width="3"/>
+      <rect x="70" y="24" width="580" height="18" rx="9" fill="url(#goldRoller)" stroke="#fef9c3" stroke-width="1.5"/>
+      <rect x="54" y="27" width="16" height="12" rx="4" fill="#ca8a04"/>
+      <rect x="650" y="27" width="16" height="12" rx="4" fill="#ca8a04"/>
+      <rect x="70" y="142" width="580" height="18" rx="9" fill="url(#goldRoller)" stroke="#fef9c3" stroke-width="1.5"/>
+      <rect x="54" y="145" width="16" height="12" rx="4" fill="#ca8a04"/>
+      <rect x="650" y="145" width="16" height="12" rx="4" fill="#ca8a04"/>
+      <text x="360" y="64" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="11" fill="#9a3412">ASTRAL ARCHIVE SCROLL // CLICK TO UNFURL SPECIFICATION</text>
+      <text x="360" y="94" text-anchor="middle" font-family="Courier New, monospace" font-weight="bold" font-size="18" fill="#0f172a">[A] MASTER UNIFIED INDEX SHRINE</text>
+      <text x="360" y="120" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#334155">ZONES 01–10 + KINEMATICS 17.SYS // 26 PARADIGMS</text>
+    </svg>
+  </summary>
+  <div style="padding: 14px 18px; border-top: 1px dashed #38bdf8; background: rgba(9, 13, 22, 0.92); font-size: 12px; line-height: 1.6; color: #e2e8f0;">
+    <p style="margin: 0 0 8px 0;"><strong style="color: #fde047;">TIER-B QUANTUM ENGINE UNLOCKED:</strong> Native SVG scroll vector, <code>@property --phi</code> conic spinor rotation, live WebGL2 Julia-Mandelbrot shader, and Web Audio harmonic synthesis active on GitHub Pages &amp; Nekoweb.</p>
+    <p style="margin: 0; color: #94a3b8;"><strong style="color: #f472b6;">ENTROPY CONTAINMENT:</strong> All exam drawers below initialize closed to maximize viewport clarity and musculoskeletal ease.</p>
+  </div>
+</details>
+
+<section style="width: 100%; margin-bottom: 20px; padding: 16px; background: linear-gradient(135deg, #090d16 0%, #111827 100%); border: 2px solid #0f172a; box-shadow: inset 0 0 32px rgba(14, 165, 233, 0.3); color: #f8fafc;">
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
+    <div style="flex: 0 0 150px; text-align: center;">
+      <div class="spinor-orb">
+        <div style="width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #ffffff 0%, #38bdf8 18%, #0f172a 55%, #ec4899 100%); border: 2px dashed #fde047; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 10px; font-weight: bold;">
+          <span>Φ-SPINOR</span>
+          <span style="color: #fde047;">17.SYS</span>
+          <span>ψ(x,t)</span>
+        </div>
+      </div>
+    </div>
+    <div style="flex: 1 1 280px;">
+      <div style="font-size: 11px; color: #38bdf8; font-weight: bold; letter-spacing: 1px;">REAL-TIME GLSL ESCAPE-TIME FIELD &amp; MOIRÉ SUPERLATTICE</div>
+      <div style="font-size: 15px; font-weight: bold; margin: 4px 0 8px 0;">Interactive Julia-Mandelbrot Boundary Shader</div>
+      <canvas id="quantumCanvas" width="480" height="130" style="width: 100%; height: 130px; display: block; border: 1px solid #38bdf8; background: #030712;"></canvas>
+      <div style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" id="audioPulseBtn" style="padding: 6px 12px; background: #0284c7; color: #ffffff; border: 1px solid #38bdf8; font-family: inherit; font-size: 11px; font-weight: bold; cursor: pointer;">PULSE 432Hz SCHUMANN-PHI HARMONIC</button>
+        <span id="shaderTelemetry" style="font-size: 11px; color: #94a3b8; align-self: center;">GLSL STATUS: INITIALIZING...</span>
+      </div>
+    </div>
+  </div>
+</section>
+<details class="exam-drawer">
+  <summary class="chamfer-bar" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);">
+    ▸ [Q1 // WEIGHT: 30 PTS] CONSOLIDATED SHRINE ROUTING MATRIX (ZONES 01–10 + 17.SYS)
+  </summary>
+  <div style="padding: 14px; font-size: 12px; line-height: 1.5; color: #1e293b;">
+    <p style="margin: 0 0 10px 0;">
+      <strong>EXAM PROMPT 01:</strong> Map each verified aesthetic zone to its root Universal Paradigm IDs (01–26), optical shader signature, and multi-node canonical mirror slug.
+    </p>
+    <div class="table-scroll">
+      <table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 11px; text-align: left;">
+        <thead>
+          <tr style="background: #0f172a; color: #38bdf8;">
+            <th style="padding: 8px; border: 1px solid #334155;">ZONE ID</th>
+            <th style="padding: 8px; border: 1px solid #334155;">CANONICAL DESIGNATION</th>
+            <th style="padding: 8px; border: 1px solid #334155;">ONTOLOGY ROOTS</th>
+            <th style="padding: 8px; border: 1px solid #334155;">OPTICAL &amp; GLSL SIGNATURE</th>
+            <th style="padding: 8px; border: 1px solid #334155;">NODE ANCHOR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background: #f8fafc;">
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #db2777;">Z01</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Cyber-Sakura Petal Lattice</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">[04] Sci-Fi + [07] Botanical</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">17° pink/cyan micro-grating + SDF petal drift</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>#zone-01-sakura</code></td>
+          </tr>
+          <tr>
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #7c3aed;">Z02</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Histology H&amp;E Tissue Matrix</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">[26] Microscopic Biology</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Hematoxylin violet / Eosin rose Voronoi cells</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>#zone-02-histology</code></td>
+          </tr>
+          <tr style="background: #f8fafc;">
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #0284c7;">Z03</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Bioluminescent Abyssal Trench</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">[18] UV Light + [26] Deep-Sea</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Bathyscaphe #030712 + radial luciferin cyan</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>#zone-03-abyss</code></td>
+          </tr>
+          <tr>
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #dc2626;">Z04</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">De Stijl Neoplastic Grid</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">[01] Bauhaus + [19] Mondrian</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Orthogonal 4px black mullions + primary blocks</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>#zone-04-destijl</code></td>
+          </tr>
+          <tr style="background: #f8fafc;">
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #1d4ed8;">Z05</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Ukiyo-e Woodblock Wave</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">[13] Sacred Heritage</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Prussian indigo + washi grain + fractal foam</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>#zone-05-ukiyoe</code></td>
+          </tr>
+          <tr>
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #b91c1c;">Z06</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">T'nalak Abaca &amp; Okir Scroll</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">[20] Austronesian Craft</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Ikat crimson/ebony/ivory diamond warp weave</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>#zone-06-tnalak</code></td>
+          </tr>
+          <tr style="background: #f8fafc;">
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #059669;">Z07</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Labradorite Crystal Schiller</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">[24] Crystallography</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Conic peacock-teal/gold lamellar iridescence</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>#zone-07-labradorite</code></td>
+          </tr>
+          <tr>
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #ea580c;">Z08</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Braun / Parametric Chassis</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">[14] Dieter Rams + [21] Parametric</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Matte warm gray + perforated acoustic matrix</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>#zone-08-braun</code></td>
+          </tr>
+          <tr style="background: #f8fafc;">
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #0369a1;">Z09</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Dendritic Glacial Ice Core</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">[23] Cryosphere &amp; Hydrology</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">-53°/37° hexagonal birefringent frost facets</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>#zone-09-glacial</code></td>
+          </tr>
+          <tr>
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #4f46e5;">Z10</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Deep-Space Astro-Telemetry HUD</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">[17] Astro-Cybernetics + [25] Orbital</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Keplerian reticle rings + -71° starfield scan</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>#zone-10-astro</code></td>
+          </tr>
+          <tr style="background: #ecfeff;">
+            <td style="padding: 7px; border: 1px solid #06b6d4; font-weight: bold; color: #0e7490;">17.SYS</td>
+            <td style="padding: 7px; border: 1px solid #06b6d4; font-weight: bold;">Kinematics 17.SYS Tier-B Bridge</td>
+            <td style="padding: 7px; border: 1px solid #06b6d4;">[12] Generative + [22] SDF/FFT</td>
+            <td style="padding: 7px; border: 1px solid #06b6d4;"><code>@property --phi</code> + WebGL2 + Web Audio FFT</td>
+            <td style="padding: 7px; border: 1px solid #06b6d4;"><code>#kinematics-17-sys</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+
+<details class="exam-drawer" style="box-shadow: 5px 5px 0px #ec4899;">
+  <summary class="chamfer-bar" style="background: linear-gradient(135deg, #1e1b4b 0%, #831843 100%);">
+    ▸ [Q2 // WEIGHT: 25 PTS] QUANTUM-OPTICAL MOIRÉ &amp; JULIA-MANDELBROT TENSOR SPEC
+  </summary>
+  <div style="padding: 14px; font-size: 12px; line-height: 1.55; color: #1e293b;">
+    <p style="margin: 0 0 8px 0;">
+      <strong>EXAM PROMPT 02:</strong> Inspect the live GPU fragment shader driving <code>#quantumCanvas</code> above and verify how its escape-time orbit <code>z_{n+1} = z_n^2 + c</code> maps onto the 5-angle prime moiré background (<code>17°</code>, <code>-29°</code>, <code>37°</code>, <code>-53°</code>, <code>-71°</code>).
+    </p>
+    <div class="code-scroll">precision highp float;
+uniform float u_time;
+uniform vec2 u_res;
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
+  vec2 z = uv * 2.3;
+  vec2 c = vec2(-0.745 + 0.04 * cos(u_time * 0.6), 0.186 + 0.04 * sin(u_time * 0.6));
+  float iter = 0.0;
+  for (int i = 0; i &lt; 48; i++) {
+    z = vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y) + c;
+    if (dot(z, z) &gt; 4.0) break;
+    iter += 1.0;
+  }
+  float t = iter / 48.0;
+  vec3 col = 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67)));
+  gl_FragColor = vec4(col * (1.0 - step(0.99, t)), 1.0);
+}</div>
+  </div>
+</details>
+<details class="exam-drawer" style="box-shadow: 5px 5px 0px #10b981;">
+  <summary class="chamfer-bar" style="background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);">
+    ▸ [Q3 // WEIGHT: 25 PTS] ANTI-BANKRUPTCY IMMEDIACY &amp; ACTUARIAL DEMAND CHECK (μ, M_d, M_o, ±2σ)
+  </summary>
+  <div style="padding: 14px; font-size: 12px; line-height: 1.55; color: #1e293b;">
+    <p style="margin: 0 0 10px 0;">
+      <strong>OPERATOR-FIRST SOLVENCY AXIOM:</strong> Every zone deployment and digital/physical trade SKU is gated by deterministic accounting ratios and descriptive search-demand statistics—zero dead-capital warehousing, zero black-box hype.
+    </p>
+    <div class="table-scroll">
+      <table style="width: 100%; min-width: 680px; border-collapse: collapse; font-size: 11px;">
+        <thead>
+          <tr style="background: #064e3b; color: #ecfdf5;">
+            <th style="padding: 8px; border: 1px solid #047857;">STATISTICAL / SOLVENCY METRIC</th>
+            <th style="padding: 8px; border: 1px solid #047857;">DETERMINISTIC FORMULA</th>
+            <th style="padding: 8px; border: 1px solid #047857;">HARD GATE THRESHOLD</th>
+            <th style="padding: 8px; border: 1px solid #047857;">AUTOMATED SOP TRIGGER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background: #f0fdf4;">
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold;">Unit Contribution Margin (UCM)</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>Price - Variable_Cost - Fee</code></td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>UCM &gt; 0</code> (&ge; 45% digital / &ge; 28% physical)</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Reject SKU at root if negative or energy-draining</td>
+          </tr>
+          <tr>
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold;">Liquidity Reserve Sweep</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>0.35 * Net_Cash_Inflow</code></td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Executed <strong>before</strong> any inventory restock</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Locks 90-day operator survival runway</td>
+          </tr>
+          <tr style="background: #f0fdf4;">
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold;">Central Tendency Triad</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>Mean (μ), Median (M_d), Mode (M_o)</code></td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>μ ≈ M_d</code> (skewness &lt; 0.5)</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Confirms broad population circulation vs. fluke</td>
+          </tr>
+          <tr>
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold;">Breakout Demand (+2σ Outlier)</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>Demand_t &gt; μ + 2σ</code></td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">2 consecutive weekly intervals</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Scale micro-batch production using pre-sold cash</td>
+          </tr>
+          <tr style="background: #fef2f2;">
+            <td style="padding: 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #b91c1c;">Liquidation Trigger (-2σ Outlier)</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;"><code>Demand_t &lt; μ - 2σ</code></td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Immediate breach below lower band</td>
+            <td style="padding: 7px; border: 1px solid #cbd5e1;">Halt reorder; bundle at cost to convert to cash</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding: 10px 12px; background: #fffbeb; border: 1px solid #f59e0b; border-left: 5px solid #d97706; font-size: 11px; color: #78350f;">
+      <strong>LIMBIC-ANANDA ENTROPY CONTAINMENT SOP:</strong> High-entropy experimentation is confined strictly to shader geometry and visual zones. Daily operations, multi-node directory mirrors (GitHub Pages + Nekoweb + Neocities + WordPress static redundancy), and cash sweeps run on a calm, single-pass checklist to protect operator musculoskeletal health and eliminate hourly anxiety loops.
+    </div>
+  </div>
+</details>
+
+<details class="exam-drawer" style="box-shadow: 5px 5px 0px #f59e0b;">
+  <summary class="chamfer-bar" style="background: linear-gradient(135deg, #78350f 0%, #0f172a 100%);">
+    ▸ [Q4 // WEIGHT: 20 PTS] LIVE [FILL_...] VERIFICATION WIDGET &amp; COLLAPSED ANSWER KEY
+  </summary>
+  <div style="padding: 14px; font-size: 12px; line-height: 1.65; color: #1e293b;">
+    <div style="padding: 12px; background: #f8fafc; border: 1px dashed #475569; margin-bottom: 12px;">
+      <strong>COMPLETE THE 5 ARCHITECTURE &amp; SOLVENCY TOKENS:</strong><br>
+      1. Tier-B nodes (GitHub Pages &amp; Nekoweb) unlock native <code>&lt;svg&gt;</code>, <code>@keyframes</code>, and <strong style="color: #0284c7;">[FILL_01_CSS_HOOK]</strong> spinor interpolation.<br>
+      2. Counter-layering mutually prime gratings at <strong style="color: #db2777;">[FILL_02_PRIME_ANGLES]</strong> prevents harmonic moiré tiling across viewports.<br>
+      3. In the Anti-Bankruptcy Immediacy Check, <strong style="color: #059669;">[FILL_03_RESERVE_RULE]</strong> must occur prior to any inventory expansion.<br>
+      4. Demand exceeding <strong style="color: #7c3aed;">[FILL_04_UPPER_BAND]</strong> scales micro-batches via pre-sold cash, while falling below <strong style="color: #dc2626;">[FILL_05_LOWER_BAND]</strong> triggers immediate cash liquidation.
+    </div>
+    <details style="background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8; padding: 8px 12px;">
+      <summary style="list-style: none; cursor: pointer; font-weight: bold; color: #fde047; font-size: 12px;">
+        ▸ CLICK TO REVEAL VERIFIED EXAM ANSWER KEY (100/100 PTS)
+      </summary>
+      <div style="padding-top: 8px; margin-top: 8px; border-top: 1px dashed #334155; font-size: 11px; line-height: 1.6; color: #cbd5e1;">
+        • <strong style="color: #38bdf8;">[FILL_01_CSS_HOOK]:</strong> <code>@property --phi</code><br>
+        • <strong style="color: #f472b6;">[FILL_02_PRIME_ANGLES]:</strong> <code>17deg</code>, <code>-29deg</code>, <code>37deg</code>, <code>-53deg</code>, and <code>-71deg</code><br>
+        • <strong style="color: #34d399;">[FILL_03_RESERVE_RULE]:</strong> Automated liquidity reserve allocation (35% cash sweep) &amp; positive unit contribution margin check<br>
+        • <strong style="color: #c084fc;">[FILL_04_UPPER_BAND]:</strong> <code>μ + 2σ</code> (Positive Outlier breakout demand)<br>
+        • <strong style="color: #f87171;">[FILL_05_LOWER_BAND]:</strong> <code>μ - 2σ</code> (Negative Outlier liquidation threshold)
+      </div>
+    </details>
+  </div>
+</details>
+
+</main>
+
+<script>
+(function() {
+  var canvas = document.getElementById('quantumCanvas');
+  var status = document.getElementById('shaderTelemetry');
+  var gl = canvas && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+  if (gl) {
+    var vsSrc = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+    var fsSrc = 'precision highp float; uniform float u_time; uniform vec2 u_res; void main(){ vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y); vec2 z = uv * 2.3; vec2 c = vec2(-0.745 + 0.04 * cos(u_time * 0.6), 0.186 + 0.04 * sin(u_time * 0.6)); float iter = 0.0; for(int i = 0; i < 48; i++){ z = vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y) + c; if(dot(z, z) > 4.0) break; iter += 1.0; } float t = iter / 48.0; vec3 col = 0.5 + 0.5 * cos(6.28318 * (t + vec3(0.0, 0.33, 0.67))); gl_FragColor = vec4(col * (1.0 - step(0.99, t)), 1.0); }';
+    function compile(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uTime = gl.getUniformLocation(prog, 'u_time');
+    var uRes = gl.getUniformLocation(prog, 'u_res');
+    status.textContent = 'GLSL STATUS: WEBGL LIVE // 60FPS JULIA-MANDELBROT';
+    function render(t) {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(uTime, t * 0.001);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+  } else if (status) {
+    status.textContent = 'GLSL STATUS: FALLBACK MODE (WEBGL UNAVAILABLE)';
+  }
+
+  var btn = document.getElementById('audioPulseBtn');
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      var ctx = new AudioCtx();
+      var osc1 = ctx.createOscillator();
+      var osc2 = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc1.type = 'sine';
+      osc2.type = 'triangle';
+      osc1.frequency.value = 432;
+      osc2.frequency.value = 432 * 1.6180339;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.8);
+      osc1.connect(gain);
+      osc2.connect(gain);
+      gain.connect(ctx.destination);
+      osc1.start();
+      osc2.start();
+      osc1.stop(ctx.currentTime + 1.8);osc2.stop(ctx.currentTime + 1.8);
+});
+}
+})();</script>
+</body>
+</html>
+
