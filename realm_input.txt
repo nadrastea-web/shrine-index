@@ -10,15 +10,16 @@ bg_hex: #041014
 footer_nav: ← 2.1 Electrical Engineering | Current: 2.2 Mechanical & Thermal | Next: 2.3 Computer Architecture →
 
 [THESIS]
-Pairing Bismuth Telluride (Bi2Te3) Peltier thermoelectric coolers with high-conductivity copper-gallium thermal spreaders and PID PWM governors eliminates mechanical fan turbulence while maintaining steady-state junction temperatures below 65 C.
+Pairing Bismuth Telluride (Bi2Te3) Peltier thermoelectric coolers with high-conductivity copper thermal spreaders and PID PWM governors can avoid mechanical fan turbulence, provided the hot-side heatsink is large enough to shed both the pumped heat and the Peltier input power by natural convection. Design target: junction temperature below 65 C.
 
 [EQUATIONS]
 01. FOURIER LAW OF THERMAL CONDUCTION | q = -k ∇T  |  R_th = ΔT / P_dissipated
 02. PELTIER SEEBECK HEAT PUMPING | Q_c = α I T_c - 0.5 I² R - K ΔT
-03. REYNOLDS LAMINAR BOUNDARY | Re = ρ v L / μ < 2300 (Zero Fan Vortex Shedding)
+03. RAYLEIGH NATURAL CONVECTION | Ra = g β (T_s - T_∞) L³ / (ν κ) < 10⁹ (Laminar, Vertical Plate)
 
 [GATES]
 GATE: [ STATE q0: PASSIVE CONDUCTION BASELINE ] | ACTION: ENGAGE PELTIER PID LOOP
+Illustrative example values, not measurements:
 q0 (PWM = 0%):   Passive Al heatsink | T_junction = 78.4 C | Thermal throttling active
 q1 (PWM = 62%):  Bi2Te3 active pump | T_junction = 54.1 C | Laminar natural convection
 
@@ -29,7 +30,7 @@ Layer 3 (Core):   FR-4 High-Tg (170 C) Dielectric + 0.3 mm Laser Micro-Vias
 
 [ISOMORPHISMS]
 Abstract 0.1 (Meniscus ∂Ω) | Solid-State Bi2Te3 Peltier Junction | Boundary flux continuity: -k₁(∂T₁/∂n) = -k₂(∂T₂/∂n)
-Abstract 0.2 (Laminar Re < 2300) | Fanless Solid-State Chassis | Elimination of Navier–Stokes advection (u·∇)u turbulence
+Abstract 0.2 (Laminar Ra < 10⁹) | Fanless Solid-State Chassis | No fan turbulence; heat leaves by buoyancy-driven natural convection
 Article II (Enthalpy H = U + PV) | Thermoelectric Carnot COP | First Law energy balance Q_h = Q_c + I²R + α I ΔT
 
 [TREE]
