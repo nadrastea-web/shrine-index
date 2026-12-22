@@ -17,7 +17,7 @@ def sanitize_text(raw_text: str) -> str:
 
 
 def verify_wp_kses_invariance(html_block: str) -> bool:
-    if re.search(r"<!--|<script|<style|<svg|on\w+\s*=", html_block, re.IGNORECASE):
+    if re.search(r"<!--|<script|<style|<svg|<[^<>]*[\s/\"']on\w+\s*=", html_block, re.IGNORECASE):
         raise ValueError("wp_kses violation: forbidden tag, comment, or inline event detected.")
     found_tags = re.findall(r"</?([a-zA-Z0-9]+)", html_block)
     for tag in found_tags:
