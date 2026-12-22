@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Ocean World</title>
+<style>
+body{margin:0;font:16px/1.55 Georgia,serif;color:#e6fbff;background:#04121f;transition:background .4s}
+main{max-width:720px;margin:auto;padding:14px 14px 120px}a{color:#7ff6e0}h1{text-align:center;font-size:2.4rem;margin:.2em}
+section{border:2px solid #2dd4bf;border-radius:50% 50% 24px 24px/36px 36px 24px 24px;background:#061a2bdd;box-shadow:0 0 22px #2dd4bf44;padding:30px 16px 16px;margin:20px 0}
+button{font:inherit;color:#e6fbff;background:#0b3550;border:1px solid #7ff6e0;border-radius:30px;padding:8px 12px;margin:3px}
+input{width:100%}canvas,svg{display:block;width:100%}
+.hud{position:fixed;bottom:0;left:0;right:0;background:#020b13;border-top:2px solid #2dd4bf;padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+.swim{animation:sw 7s ease-in-out infinite alternate}.bob{animation:sw 3s ease-in-out infinite alternate-reverse}
+@keyframes sw{to{transform:translate(30px,12px)}}
+pre{overflow-x:auto;font-size:12px}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.cover{position:relative;text-align:center;margin:10px -14px}
+.cover h1{position:absolute;top:8px;left:0;right:0;margin:0;font:italic 400 clamp(3.5rem,19vw,7rem)/1 Didot,"Bodoni 72",Georgia,serif}
+.cover p{position:absolute;bottom:14px;left:24px;right:24px;margin:0;font-size:1.15rem}
+h2{font:italic 400 2rem/1.1 Didot,"Bodoni 72",Georgia,serif;border-bottom:1px solid #7ff6e0;padding-bottom:8px}
+section>p:first-of-type::first-letter{float:left;font-size:3em;line-height:.9;padding-right:6px;color:#7ff6e0}
+</style></head><body>
+<main>
+<a href="index.html">Back to the shrine</a>
+<header class="cover"><svg preserveAspectRatio="xMidYMid slice" style="height:min(520px,66vh)" viewBox="0 0 400 520" role="img" aria-label="A glowing jellyfish beneath shafts of sunlight">
+<defs><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b8fb0"/><stop offset=".4" stop-color="#073a5c"/><stop offset="1" stop-color="#01060f"/></linearGradient>
+<linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cffaff" stop-opacity=".35"/><stop offset="1" stop-color="#cffaff" stop-opacity="0"/></linearGradient>
+<radialGradient id="bell" cx=".5" cy=".3" r=".75"><stop stop-color="#fff"/><stop offset=".35" stop-color="#f0abfc"/><stop offset="1" stop-color="#6d28d9" stop-opacity=".35"/></radialGradient></defs>
+<rect width="400" height="520" fill="url(#water)"/><g fill="url(#ray)"><path d="M40 0l22 0L46 520h-44z"/><path d="M130 0l40 0L190 520h-80z"/><path d="M250 0l18 0L244 520h-36z"/><path d="M330 0l30 0L360 520h-60z"/></g><g fill="#dff" opacity=".45"><circle cx="0" cy="0" r="1.0"/><circle cx="83" cy="137" r="1.6"/><circle cx="166" cy="274" r="2.2"/><circle cx="249" cy="411" r="1.0"/><circle cx="332" cy="28" r="1.6"/><circle cx="15" cy="165" r="2.2"/><circle cx="98" cy="302" r="1.0"/><circle cx="181" cy="439" r="1.6"/><circle cx="264" cy="56" r="2.2"/><circle cx="347" cy="193" r="1.0"/><circle cx="30" cy="330" r="1.6"/><circle cx="113" cy="467" r="2.2"/><circle cx="196" cy="84" r="1.0"/><circle cx="279" cy="221" r="1.6"/><circle cx="362" cy="358" r="2.2"/><circle cx="45" cy="495" r="1.0"/><circle cx="128" cy="112" r="1.6"/><circle cx="211" cy="249" r="2.2"/><circle cx="294" cy="386" r="1.0"/><circle cx="377" cy="3" r="1.6"/><circle cx="60" cy="140" r="2.2"/><circle cx="143" cy="277" r="1.0"/><circle cx="226" cy="414" r="1.6"/><circle cx="309" cy="31" r="2.2"/><circle cx="392" cy="168" r="1.0"/><circle cx="75" cy="305" r="1.6"/><circle cx="158" cy="442" r="2.2"/><circle cx="241" cy="59" r="1.0"/><circle cx="324" cy="196" r="1.6"/><circle cx="7" cy="333" r="2.2"/><circle cx="90" cy="470" r="1.0"/><circle cx="173" cy="87" r="1.6"/><circle cx="256" cy="224" r="2.2"/><circle cx="339" cy="361" r="1.0"/><circle cx="22" cy="498" r="1.6"/><circle cx="105" cy="115" r="2.2"/><circle cx="188" cy="252" r="1.0"/><circle cx="271" cy="389" r="1.6"/><circle cx="354" cy="6" r="2.2"/><circle cx="37" cy="143" r="1.0"/></g>
+<g class="bob"><g fill="none" stroke="#d8b4fe" stroke-width="2.5" stroke-linecap="round" opacity=".75"><path d="M150 250q-26 60 0 120t13 140"/><path d="M172 250q20 60 0 120t-10 118"/><path d="M194 250q-14 60 0 120t7 96"/><path d="M214 250q24 60 0 120t-12 104"/><path d="M236 250q-20 60 0 120t10 126"/><path d="M252 250q28 60 0 120t-14 142"/></g>
+<path d="M110 250C105 120 295 120 290 250q-22 18-45 0q-22 18-45 0q-23 18-45 0q-23 18-45 0z" fill="url(#bell)"/>
+<path d="M140 235C142 165 190 150 200 150M175 245q0-65 25-92M230 243q-2-60-28-90" fill="none" stroke="#fff" stroke-opacity=".5"/></g></svg>
+<h1>The Deep</h1><p>Pressure, light and motion, from the surface to 11,000 metres</p></header>
+<svg viewBox="0 0 320 190" role="img" aria-label="Jellyfish, anglerfish, whale and tube worms">
+<g class="bob" fill="#c084fc"><path d="M40 55q25-45 50 0z"/><path d="M48 55q-10 25 0 45M64 55q10 25 0 50M80 55q-8 20 3 40" stroke="#c084fc" fill="none" stroke-width="2"/></g>
+<g class="swim"><path d="M170 45q45-30 80 0l25-18v45l-25-12q-35 30-80 0z" fill="#3b82a0"/><circle cx="188" cy="42" r="4" fill="#fff"/></g>
+<g class="bob"><ellipse cx="185" cy="135" rx="35" ry="24" fill="#57413a"/><path d="M215 135l28-18v36zM170 112q-5-30-30-18" fill="#57413a" stroke="#998" stroke-width="2"/><circle cx="140" cy="94" r="6" fill="#fef08a"/><circle cx="166" cy="128" r="4" fill="#fff"/></g>
+<g stroke="#eee" stroke-width="7"><path d="M20 190v-45M36 190v-60M52 190v-38"/></g><g fill="#ef4444"><circle cx="20" cy="142" r="7"/><circle cx="36" cy="127" r="7"/><circle cx="52" cy="149" r="7"/></g></svg>
+
+<section><h2>Meet the residents</h2><p>Tap one to dive to a depth where it can live.</p><div id="life"></div><p id="fact" aria-live="polite"></p></section>
+
+<section><h2>Pressure balloon</h2><p>Boyle’s law: at steady temperature, gas volume shrinks as pressure rises.</p><svg viewBox="0 0 200 130"><circle id="bal" cx="100" cy="65" r="60" fill="#fb7185"/></svg><p id="boyle"></p></section>
+
+<section><h2>Sonar</h2><p>Send a sound down and time the echo. Distance = speed × time ÷ 2.</p><button id="ping">Ping the seafloor</button><p id="echo" aria-live="polite"></p></section>
+
+<section><h2>Surface waves</h2><p>In deep water, longer waves travel faster.</p><canvas id="sea" width="320" height="110"></canvas><label>Wavelength <input id="wl" type="range" min="10" max="200" value="60"></label><p id="wave"></p><button id="hear">Play wave sound</button><button id="copy">Copy this effect</button><p id="copied" aria-live="polite"></p><textarea id="snip" rows="5" style="width:100%" hidden></textarea></section>
+
+<section><h2>Environment</h2><div id="env"></div><p id="envfact" aria-live="polite">Tap a feature.</p></section>
+
+<section><h2>Read the code</h2><p>These are the exact functions running this page.</p><pre id="code"></pre></section>
+</main>
+<div class="hud"><label>Depth <input id="z" type="range" min="0" max="11000" step="10" value="0"></label><div id="read"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+function pressureAtm(z){return 1+1025*9.81*z/101325}
+function surfaceLight(z){return 100*Math.exp(-0.023*z)}
+function waveSpeed(L){return Math.sqrt(9.81*L/(2*Math.PI))}
+function zone(z){return z<=200?'Sunlight':z<=1000?'Twilight':z<=4000?'Midnight':z<=6000?'Abyss':'Hadal trench'}
+function dive(){const z=+$('z').value,P=pressureAtm(z),L=surfaceLight(z);
+ $('read').textContent=`${z} m, ${zone(z)} zone. Pressure ≈ ${P.toFixed(0)} atm. Sunlight ≈ ${L>=.01?L.toFixed(2):'under 0.01'}%.`;
+ document.body.style.background=`hsl(200 80% ${3+30*Math.exp(-z/250)}%)`;
+ $('bal').setAttribute('r',Math.max(2,60*Math.cbrt(1/P)));
+ $('boyle').textContent=`Volume is now ${(100/P).toFixed(2)}% of its surface size.`}
+$('z').oninput=dive;
+
+function fill(box,list,fn){list.forEach(x=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>fn(x);$(box).append(b)})}
+fill('life',[
+['Lanternfish',600,'Many rise toward the surface at night to feed, then sink again by day.'],
+['Sperm whale',1000,'An air breather that dives deep to hunt squid, using clicks to find them.'],
+['Giant squid',700,'Has some of the largest eyes in the animal kingdom.'],
+['Anglerfish',1500,'In many species the female carries a lure lit by bacteria.'],
+['Vampire squid',900,'Lives where oxygen is scarce and feeds on drifting debris.'],
+['Giant isopod',1200,'A huge relative of woodlice that scavenges the seafloor.'],
+['Giant tube worm',2500,'Lives at hydrothermal vents, fed by bacteria inside its body.'],
+['Dumbo octopus',3000,'Swims by flapping ear-like fins.'],
+['Sea pig',5000,'A sea cucumber that walks on tube feet over soft mud.'],
+['Snailfish',8000,'Snailfish are the deepest fish seen, at over 8,000 m.']],
+([n,d,f])=>{$('z').value=d;dive();$('fact').textContent=`${n}, shown at ${d} m. ${f}`});
+fill('env',[
+['Marine snow','Bits of dead life and waste sinking from above, food for many deep animals.'],
+['Hydrothermal vent','Hot mineral-rich water. Microbes there make food from chemicals, not sunlight.'],
+['Cold seep','Methane and other chemicals leak from the seafloor and support communities.'],
+['Whale fall','A sunken whale can feed a community for years.'],
+['Plastic','Plastic debris has been found even in the deepest trenches.'],
+['Deep-sea mining','Proposed mining of seafloor minerals raises concern about slow-recovering habitats.']],
+([n,f])=>$('envfact').textContent=`${n}: ${f}`);
+
+let ac;$('ping').onclick=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+ const beep=(at,v)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.frequency.value=900;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.5)};
+ const depth=1000+Math.round(Math.random()*3000),time=2*depth/1500;beep(0,.2);beep(time,.06);
+ $('echo').textContent='Listening…';setTimeout(()=>$('echo').textContent=`Echo after ${time.toFixed(2)} s. At about 1500 m/s, the floor is ${depth} m down.`,time*1000)};
+
+const ctx=$('sea').getContext('2d');
+function draw(t){const L=+$('wl').value,v=waveSpeed(L);ctx.clearRect(0,0,320,110);ctx.strokeStyle='#7ff6e0';ctx.lineWidth=3;ctx.beginPath();
+ for(let x=0;x<=320;x+=3)ctx.lineTo(x,55+25*Math.sin(2*Math.PI*(x-v*t/1000)/L));ctx.stroke();
+ $('wave').textContent=`Wavelength ${L} m: speed ${v.toFixed(1)} m/s, one wave every ${(L/v).toFixed(1)} s.`;requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+$('code').textContent=[pressureAtm,surfaceLight,waveSpeed].join('\n\n');dive();
+let actx,noise,lfo;
+$('hear').onclick=()=>{if(noise){noise.stop();lfo.stop();noise=null;$('hear').textContent='Play wave sound';return}
+ actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();
+ const buf=actx.createBuffer(1,actx.sampleRate*3,actx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ noise=actx.createBufferSource();noise.buffer=buf;noise.loop=true;
+ const f=actx.createBiquadFilter(),g=actx.createGain(),depth=actx.createGain();f.frequency.value=500;g.gain.value=.12;depth.gain.value=.09;
+ lfo=actx.createOscillator();beat();lfo.connect(depth);depth.connect(g.gain);
+ noise.connect(f);f.connect(g);g.connect(actx.destination);noise.start();lfo.start();$('hear').textContent='Stop wave sound'};
+function beat(){if(lfo){const L=+$('wl').value;lfo.frequency.value=waveSpeed(L)/L}}
+$('wl').oninput=beat;
+$('copy').onclick=async()=>{const L=+$('wl').value,end='</scr'+'ipt>';
+ const code=`<canvas id="w" width="320" height="110" style="width:100%;background:#04121f"></canvas>
+<script>
+const c=document.getElementById('w').getContext('2d'),L=${L},v=Math.sqrt(9.81*L/(2*Math.PI));
+(function draw(t){c.clearRect(0,0,320,110);c.strokeStyle='#7ff6e0';c.lineWidth=3;c.beginPath();
+for(let x=0;x<=320;x+=3)c.lineTo(x,55+25*Math.sin(2*Math.PI*(x-v*t/1000)/L));
+c.stroke();requestAnimationFrame(draw)})(0);
+${end}`;
+ try{await navigator.clipboard.writeText(code);$('copied').textContent='Copied. Paste it into any HTML page.'}
+ catch(e){const a=$('snip');a.hidden=false;a.value=code;a.select();$('copied').textContent='Select the code below and copy it.'}};
+</script></body></html>

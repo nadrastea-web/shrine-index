@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cute Frame Maker</title>
+<style>
+body{margin:0;font:16px/1.4 "Comic Sans MS","Chalkboard SE",cursive;color:#5b3550;background:#fff0f6 radial-gradient(#ffc9de 3px,transparent 4px) 0 0/28px 28px}
+main{max-width:520px;margin:auto;padding:12px}h1{text-align:center;margin:.2em}
+.card{background:#fff;border:3px dashed #e78fb3;border-radius:24px;padding:12px;margin:12px 0}
+label{display:block}select,input,textarea,button{font:inherit;color:inherit;border:2px solid #e78fb3;border-radius:14px;background:#fff;padding:7px;box-sizing:border-box}
+select,input,textarea{width:100%}button{margin:3px}
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#gallery button{margin:0;padding:2px}svg{display:block;width:100%}
+</style></head><body><main>
+<a href="index.html">Back home</a>
+<h1>Cute Frame Maker</h1>
+<div class="card"><div id="preview"></div></div>
+<div class="card">
+<label>Shape<select id="s0"></select></label><label>Border<select id="s1"></select></label><label>Colours<select id="s2"></select></label><label>Charm<select id="s3"></select></label>
+<label>Words inside<input id="words" value="hello, friend!"></label>
+<button id="rand">Surprise me</button><button id="copy">Copy code</button><button id="dl">Save SVG</button>
+<p id="msg" aria-live="polite"></p><textarea id="code" rows="5" readonly></textarea>
+<p>To use it: copy, then paste inside the body of your own page.</p></div>
+<div class="card"><p id="count"></p><div id="gallery"></div><button id="prev">Back</button><button id="next">More frames</button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const scallop=(n,r,b)=>{let d='';for(let i=0;i<=n;i++){const a=i/n*2*Math.PI,x=100+r*Math.cos(a),y=100+r*Math.sin(a);d+=i?`A${b} ${b} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`:`M${x} ${y}`}return d+'Z'};
+const SHAPES={'Soft box':'M45 25H155Q180 25 180 50V150Q180 175 155 175H45Q20 175 20 150V50Q20 25 45 25Z',
+'Scallop':scallop(16,75,16),'Cloud':scallop(9,68,27),
+'Heart':'M100 180C40 140 15 108 15 72C15 25 75 15 100 55C125 15 185 25 185 72C185 108 160 140 100 180Z',
+'Circle':'M100 22a78 78 0 1 1 -.1 0Z',
+'Star':'M100 10L128 62L188 72L146 116L155 178L100 151L45 178L54 116L12 72L72 62Z',
+'Kitty':'M30 100L35 22L75 52Q100 45 125 52L165 22L170 100Q188 178 100 180Q12 178 30 100Z',
+'Wavy':'M30 35Q65 15 100 35T170 35Q190 68 170 100T170 165Q135 185 100 165T30 165Q10 132 30 100T30 35Z',
+'Ticket':'M20 35H180V80a20 20 0 0 0 0 40V165H20V120a20 20 0 0 0 0-40Z',
+'Bear':'M45 62C15 50 25 10 58 20Q70 24 74 40Q100 32 126 40Q130 24 142 20C175 10 185 50 155 62C195 110 170 180 100 180S5 110 45 62Z'};
+// each border is a list of strokes: [width, colour slot, dash pattern, opacity]
+const BORDERS={'Solid':[[7,1]],'Double':[[13,1],[5,0]],'Dashed':[[6,1,'13 9']],'Dotted':[[9,1,'0 15']],'Chunky':[[18,1]],
+'Lace':[[18,1,'0 15'],[8,1],[3,0,'0 10']],'Candy stripe':[[12,1],[12,2,'10 10']],'Stitched':[[16,1],[2,0,'7 6']],
+'Glow':[[22,1,'',.25],[13,1,'',.4],[5,1]],'Sketch':[[3,1,'40 3'],[2,2,'25 8']]};
+// colours: fill, border, accent
+const COLOURS={'Sakura':['#fff0f5','#f48fb1','#ffd166'],'Lavender':['#f4efff','#a78bda','#ffb7d5'],'Mint':['#effff8','#6cc7a5','#ffc36b'],'Sky':['#eef8ff','#6bb6e8','#ffe27a'],'Butter':['#fffbe6','#e9b949','#ff9aa2'],
+'Peach':['#fff3ea','#f39b7f','#9ad1d4'],'Strawberry milk':['#ffe9ee','#e5637e','#8fcf8a'],'Cocoa':['#fbf1e6','#9c6b4f','#f4b6c2'],'Night':['#2b2350','#b9a7ff','#ffe58a'],'Gothic':['#2a1520','#c23b63','#e9d8a6']};
+const flower=c=>[0,72,144,216,288].map(a=>`<circle cy="-10" r="8" fill="${c}" transform="rotate(${a})"/>`).join('')+'<circle r="6" fill="#ffe066"/>';
+const star='M0-17L5-5L17-5L7 3L11 16L0 8L-11 16L-7 3L-17-5L-5-5Z',heart='M0 15C-28-5-12-25 0-9C12-25 28-5 0 15Z';
+const CHARMS={'Bow':c=>`<path d="M0 0L-24-14V14ZM0 0L24-14V14ZM-3 0L-12 24M3 0L12 24" fill="${c}"/><circle r="6" fill="${c}"/>`,
+'Flower':flower,'Heart':c=>`<path d="${heart}" fill="${c}"/>`,'Star':c=>`<path d="${star}" fill="${c}"/>`,
+'Moon':c=>`<path d="M6-17A18 18 0 1 0 17 7A14 14 0 0 1 6-17Z" fill="${c}"/>`,
+'Strawberry':()=>'<path d="M0 18C-24 2-18-16 0-8C18-16 24 2 0 18Z" fill="#ef5b6e"/><path d="M-11-10L0-6L11-10L3-17L-3-17Z" fill="#5aa860"/>',
+'Mushroom':c=>`<path d="M-6 0H6L8 16H-8Z" fill="#fff4e0"/><path d="M-18 2Q0-30 18 2Z" fill="${c}"/><circle cy="-8" r="3" fill="#fff"/>`,
+'Little cloud':()=>'<path d="M-18 8a9 9 0 0 1 4-16a12 12 0 0 1 22-2a10 10 0 0 1 8 18Z" fill="#fff"/>',
+'Shell':c=>`<path d="M0 14L-19-4Q0-28 19-4Z" fill="${c}"/><path d="M0 14L-10-12M0 14V-16M0 14L10-12" fill="none"/>`,
+'Sparkles':c=>[[0,0,.7],[20,-14,.4],[-18,13,.4]].map(([x,y,k])=>`<path d="${star}" fill="${c}" transform="translate(${x} ${y}) scale(${k})"/>`).join('')};
+const sets=[SHAPES,BORDERS,COLOURS,CHARMS].map(Object.keys),total=sets.reduce((t,s)=>t*s.length,1);
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function frame([s,b,c,h],words){const col=COLOURS[sets[2][c]],d=SHAPES[sets[0][s]];
+ const lines=BORDERS[sets[1][b]].map(([w,i,dash,o])=>`<path d="${d}" fill="none" stroke="${col[i]}" stroke-width="${w}" stroke-dasharray="${dash||'none'}" stroke-opacity="${o||1}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+ const ink=c>7?'#fff':'#5b3550';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220" style="width:100%;max-width:360px"><path d="${d}" fill="${col[0]}"/>${lines}<g transform="translate(48 42) rotate(-12)" stroke="#5b3550" stroke-width="1.5" stroke-linejoin="round">${CHARMS[sets[3][h]](col[2])}</g><text x="100" y="112" text-anchor="middle" font-family="cursive" font-size="${Math.min(18,190/Math.max(words.length,1)).toFixed(1)}" fill="${ink}">${esc(words)}</text></svg>`}
+const now=()=>[0,1,2,3].map(i=>$('s'+i).selectedIndex);
+function show(){const svg=frame(now(),$('words').value);$('preview').innerHTML=svg;$('code').value=svg;$('msg').textContent=''}
+sets.forEach((list,i)=>{list.forEach(n=>$('s'+i).add(new Option(n)));$('s'+i).onchange=show});
+function pick(p){p.forEach((v,i)=>$('s'+i).selectedIndex=v);show()}
+$('words').oninput=show;
+$('rand').onclick=()=>pick(sets.map(s=>Math.random()*s.length|0));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('msg').textContent='Copied!'}catch(e){$('code').select();$('msg').textContent='Code selected. Copy it now.'}};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:'image/svg+xml'}));a.download='cute-frame.svg';a.click()};
+let page=0;const per=12,pages=Math.ceil(total/per);
+// step through combinations in a scattered order so each page looks varied
+const combo=n=>{let k=n*7919%total;return sets.map(s=>{const v=k%s.length;k=Math.floor(k/s.length);return v})};
+function gallery(){$('count').textContent=`${total.toLocaleString()} combinations. Page ${page+1} of ${pages}. Tap one to edit it.`;
+ $('gallery').replaceChildren(...Array.from({length:Math.min(per,total-page*per)},(_,i)=>{const p=combo(page*per+i),btn=document.createElement('button');btn.innerHTML=frame(p,'');btn.setAttribute('aria-label',p.map((v,j)=>sets[j][v]).join(', '));btn.onclick=()=>{pick(p);scrollTo(0,0)};return btn}))}
+$('next').onclick=()=>{page=(page+1)%pages;gallery()};$('prev').onclick=()=>{page=(page+pages-1)%pages;gallery()};
+pick([1,5,0,0]);gallery();
+</script></body></html>

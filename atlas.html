@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas of Playable Science</title>
+<style>
+:root{--bg:#120a2a;--p:#1e1245;--ink:#f3edff;--a:#66f0d0;--b:#ff8ad8}
+.paper{--bg:#f6f1ff;--p:#fff;--ink:#21123f;--a:#00705c;--b:#a3127a}
+.blue{--bg:#06294d;--p:#0a3866;--ink:#eaf6ff;--a:#9fe6ff;--b:#ffd76a}
+body{margin:0;font:16px/1.5 Georgia,serif;background:var(--bg);color:var(--ink)}
+main{max-width:760px;margin:auto;padding:14px}a{color:var(--a)}h1{font:italic 2.6rem/1.05 Didot,Georgia,serif}
+section{background:var(--p);border:2px solid var(--a);border-radius:6px 40px;padding:16px;margin:18px 0;box-shadow:8px 8px 0 -3px var(--b)}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--a);border-radius:8px;padding:8px;margin:3px}
+input{width:100%}svg,canvas{display:block;width:100%;max-height:240px}
+details{margin-left:10px;border-left:1px solid var(--b);padding-left:8px}summary{cursor:pointer;padding:5px 0}.leaf{margin-left:18px;padding:3px 0}
+</style></head><body><main>
+<a href="index.html">Back to the shrine</a>
+<h1>Atlas of Playable Science</h1>
+<button onclick="document.body.className=''">Nebula</button><button onclick="document.body.className='paper'">Paper</button><button onclick="document.body.className='blue'">Blueprint</button>
+
+<section id="qubit"><h2>Qubit studio</h2>
+<svg viewBox="-110 -110 220 220" role="img" aria-label="Bloch sphere"><g fill="none" stroke="var(--a)"><circle r="90"/><ellipse rx="90" ry="28"/><path d="M0-90V90M-90 0H90"/></g><path id="arm" stroke="var(--b)" stroke-width="4"/><circle id="tip" r="8" fill="var(--b)"/><text y="-96" fill="var(--ink)" font-size="12">0</text><text y="106" fill="var(--ink)" font-size="12">1</text></svg>
+<div><button data-g="H">H gate</button><button data-g="X">X gate</button><button data-g="Z">Z gate</button><button data-g="S">S gate</button><button data-g="R">Reset</button></div>
+<p id="state"></p><button id="shots">Measure 200 copies</button><div id="hist"></div></section>
+
+<section id="bell"><h2>Entangled pair</h2><p>A Bell pair: each result alone is random, yet both match when measured the same way. It cannot send messages.</p><button id="pair">Measure a pair</button><p id="pairs" aria-live="polite"></p></section>
+
+<section id="wave"><h2>Interference loom</h2><canvas id="loom" width="300" height="150"></canvas><label>Phase between two waves<input id="ph" type="range" min="0" max="360" value="0"></label><p id="phase"></p></section>
+
+<section id="story"><h2>Impossible world</h2><p>Imagination mode: this is animation, not real physics. Choose your own gravity, even upward.</p><canvas id="ball" width="300" height="170"></canvas><label>Gravity<input id="g" type="range" min="-20" max="20" value="10"></label></section>
+
+<section><h2>The whole tree</h2><p>Entries marked ▶ open something to play. The rest are blueprints.</p><div id="tree"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// one line per item; leading dots set the depth; |target makes it playable
+const T=`Quantum in code and design
+.Foundations
+..Complex numbers|#qubit
+..Vectors and matrices|#qubit
+..Probability|#qubit
+..Qubit, superposition, measurement|#qubit
+..Phase and interference|#wave
+..Entanglement|#bell
+.Computer science
+..Gates and circuits|#qubit
+..Grover search
+..Shor factoring
+..Quantum Fourier transform
+..Quantum key distribution
+..Post-quantum cryptography
+.Code architecture
+..State vector and gate operations|#qubit
+..Random sampling|#qubit
+..Hybrid quantum-classical workflow
+..Maths engine, renderer, controls
+.Visual design
+..Moiré layers|lab.html
+..Angled CSS gradients|index.html
+..Particle fields and orbital shapes
+..Hue mapping of phase|#wave
+.SVG and graphics
+..Bloch sphere|#qubit
+..Circuit diagrams
+..Wavefunction paths|#wave
+..Orbital icons|index.html#quantum
+..Canvas and WebGL shaders|lab.html
+.UI and UX
+..Amplitude and tilt sliders|index.html#quantum
+..Measure button and histograms|#qubit
+..Gate drag and drop
+..Predict then test|index.html#physics
+..Reduced motion option
+Physics and maths
+.Pendulum period|index.html#physics
+.Lever balance|index.html#build
+.Rose curve|index.html#math
+.Triangle angle sum|index.html#quiz
+.Arches and rotated squares|index.html#art
+.Orbit animation|index.html
+.Drone, noise and chimes|index.html
+.Ocean pressure, light and waves|deep-ocean.html
+New branches
+.Chemistry: atoms and bonds
+.Biology: cells and evolution
+.Astronomy: orbits and light
+.Computing: logic gates and sorting
+.Animation and storytelling|#story`.split('\n');
+const stack=[$('tree')];
+T.forEach((line,i)=>{const d=line.match(/^\.*/)[0].length,[name,go]=line.slice(d).split('|'),parent=(T[i+1]||'').match(/^\.*/)[0].length>d;
+ let el;if(parent){el=document.createElement('details');el.open=d==0;el.innerHTML='<summary></summary>';el.firstChild.textContent=name}
+ else{el=document.createElement('div');el.className='leaf';const n=document.createElement(go?'a':'span');n.textContent=(go?'▶ ':'')+name;if(go)n.href=go;el.append(n)}
+ stack[d].append(el);stack[d+1]=el});
+
+let q;const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],add=(x,y)=>[x[0]+y[0],x[1]+y[1]],r=Math.SQRT1_2;
+const p0=()=>q[0][0]**2+q[0][1]**2;
+function gate(g){const[a,b]=q||[];
+ if(g=='R')q=[[1,0],[0,0]];if(g=='X')q=[b,a];if(g=='Z')q=[a,mul(b,[-1,0])];if(g=='S')q=[a,mul(b,[0,1])];
+ if(g=='H')q=[add(a,b).map(v=>v*r),add(a,mul(b,[-1,0])).map(v=>v*r)];
+ const[[c,d],[e,f]]=q,x=2*(c*e+d*f),y=2*(c*f-d*e),z=2*p0()-1,X=90*x+25*y,Y=-90*z+12*y;
+ $('arm').setAttribute('d',`M0 0L${X} ${Y}`);$('tip').setAttribute('cx',X);$('tip').setAttribute('cy',Y);
+ const n=v=>v.map(k=>k.toFixed(2)).join(' + ')+'i';$('state').textContent=`Amplitude of 0: ${n(q[0])}. Amplitude of 1: ${n(q[1])}.`;$('hist').textContent=''}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>gate(b.dataset.g));gate('R');
+$('shots').onclick=()=>{let z=0;for(let i=0;i<200;i++)if(Math.random()<p0())z++;
+ $('hist').replaceChildren(...[[0,z],[1,200-z]].map(([k,v])=>{const d=document.createElement('div');d.textContent=`${k}: ${v}`;d.style.cssText=`border-bottom:10px solid var(--b);width:${Math.max(12,v/2)}%`;return d}))};
+let same=0;$('pair').onclick=()=>{const v=Math.random()<.5?0:1;same++;$('pairs').textContent=`Left: ${v}. Right: ${v}. Matching pairs so far: ${same} of ${same}.`};
+
+const L=$('loom').getContext('2d'),B=$('ball').getContext('2d');let y=40,v=0;
+(function draw(t){const p=$('ph').value*Math.PI/180;L.clearRect(0,0,300,150);L.lineWidth=4;
+ for(let x=0;x<300;x+=3){const h=Math.sin(x/20-t/400)+Math.sin(x/20-t/400+p);L.strokeStyle=`hsl(${$('ph').value} 90% 60%)`;L.beginPath();L.moveTo(x,75);L.lineTo(x,75+h*32);L.stroke()}
+ $('phase').textContent=`Phase ${$('ph').value}°: combined height is ${Math.abs(2*Math.cos(p/2)).toFixed(2)} times one wave.`;
+ v+=$('g').value*.02;y+=v;if(y>155){y=155;v*=-.95}if(y<15){y=15;v*=-.95}
+ B.clearRect(0,0,300,170);B.fillStyle='#ff8ad8';B.beginPath();B.arc(150,y,15,0,7);B.fill();requestAnimationFrame(draw)})(0);
+</script></body></html>
