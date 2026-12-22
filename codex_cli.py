@@ -50,8 +50,13 @@ def esc(text: str) -> str:
     return html.escape(text.strip(), quote=False).replace("$", "&#36;")
 
 
+def esc_pre(text: str) -> str:
+    # Keep leading spaces so ASCII diagrams stay aligned
+    return html.escape(text.strip("\n").rstrip(), quote=False).replace("$", "&#36;")
+
+
 def validate_wp_kses(block: str, part_num: int) -> str:
-    if re.search(r"<!--|<script|<style|<svg|on\w+\s*=", block, re.IGNORECASE):
+    if re.search(r"<!--|<script|<style|<svg|<[^<>]*[\s/\"']on\w+\s*=", block, re.IGNORECASE):
         raise ValueError(f"[Part {part_num}] Forbidden tag, HTML comment, or JS attribute detected.")
     for tag in re.findall(r"</?([a-zA-Z0-9]+)", block):
         if tag.lower() not in ALLOWED_TAGS:
@@ -116,11 +121,11 @@ def parse_codex_text(raw_text: str) -> dict:
 
     isomorphisms = []
     for line in sections["ISOMORPHISMS"]:
-        parts = [p.strip() for p in line.split("|")]
+        parts = [p.strip() for p in line.split("|", 2)]
         if len(parts) == 3:
             isomorphisms.append({"a": parts[0], "b": parts[1], "inv": parts[2]})
 
-    tree_text = "\n".join(sections["TREE"]).strip()
+    tree_text = "\n".join(sections["TREE"]).strip("\n").rstrip()
 
     return {
         "meta": meta,
@@ -193,7 +198,7 @@ def compile_blocks(data: dict) -> list:
         f'<span style="color:{a}">&#9654; {esc(g["action"])}</span></summary>'
         f'<div style="margin-top:10px;padding:16px;background:#030610;border:2px solid {a};'
         f'border-radius:12px;overflow:scroll;white-space:pre;font-family:\'Courier New\',monospace;'
-        f'font-size:13px;line-height:1.4;color:#6ee7b7">{esc(chr(10).join(g["lines"]).strip())}</div>'
+        f'font-size:13px;line-height:1.4;color:#6ee7b7">{esc_pre(chr(10).join(g["lines"]))}</div>'
         f'</details>'
         for g in data["gates"]
     )
@@ -238,7 +243,7 @@ def compile_blocks(data: dict) -> list:
         f'EXPAND COMPLETE CLASSIFICATION TREE (HEIGHT: AUTO)</summary>'
         f'<div style="margin-top:12px;padding:14px;overflow:scroll;white-space:pre;'
         f'font-family:\'Courier New\',monospace;font-size:13px;line-height:1.5;color:#bae6fd">'
-        f'{esc(data["tree"])}</div></details>'
+        f'{esc_pre(data["tree"])}</div></details>'
         f'<p style="margin:0;font-size:13.5px;color:#bfdbfe;text-align:center">'
         f'<strong>{esc(m["footer_nav"])}</strong></p></div></div>'
     )
