@@ -32,7 +32,7 @@ def verify_zvs_boundary(v_dc: float, p_out: float, f0_hz: float) -> dict:
     c1 = 8.0 / (math.pi * (math.pi**2 + 4.0) * w0 * r_l)
     i_dc = p_out / v_dc
     i_m = i_dc * math.sqrt(1.0 + (math.pi**2) / 4.0)
-    phi = -math.atan(2.0 / math.pi)
+    phi = math.pi - math.atan(2.0 / math.pi)
 
     # Evaluate v_DS and dv_DS/dtheta at turn-on instant theta = 2*pi
     th_end = 2.0 * math.pi
@@ -102,14 +102,14 @@ def main():
     print(f"Series Resonant Cap (C_s)    : {comp['c_series_pf']:.2f} pF")
     print(f"Series Resonant Ind (L_s)    : {comp['l_series_uh']:.3f} uH")
     print(f"Min RF Choke Ind (L_RFC)     : {comp['l_rfc_uh']:.2f} uH")
-    print(f"Peak MOSFET Voltage (V_DS)   : {comp['v_ds_peak_v']:.2f} V (Select >= 60V GaN/Si FET)")
+    print(f"Peak MOSFET Voltage (V_DS)   : {comp['v_ds_peak_v']:.2f} V (Select >= {1.4 * comp['v_ds_peak_v']:.0f} V GaN/Si FET)")
     print(f"Peak MOSFET Current (I_DS)   : {comp['i_ds_peak_a']:.2f} A")
     print("-" * 68)
     print("ZVS ORTHOGONALITY & BOUNDARY VERIFICATION:")
     print(f"v_DS(2*pi)                   : {zvs['v_ds_at_2pi_v']:.3e} V")
     print(f"dv_DS/dtheta(2*pi)           : {zvs['dv_dth_at_2pi']:.3e} V/rad")
     print(f"Switching Overlap Power      : {zvs['switching_overlap_w']:.3e} W")
-    print(f"PEER-REVIEW ZVS STATUS       : {'PASS (STRICT ZVS)' if zvs['zvs_verified'] else 'FAIL'}")
+    print(f"ZVS STATUS                   : {'PASS (STRICT ZVS)' if zvs['zvs_verified'] else 'FAIL'}")
     print("-" * 68)
     print(f"SPATIAL MISALIGNMENT EFFICIENCY SWEEP (Q1={args.q1:.0f}, Q2={args.q2:.0f}):")
     print(f"{'Offset dx (mm)':<16} | {'Coupling k':<12} | {'k^2*Q1*Q2':<12} | {'eta_max (%)':<12}")
