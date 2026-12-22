@@ -1,0 +1,40 @@
+[META]
+title: 2.2 MECHANICAL, THERMAL & MANUFACTURING ENGINEERING
+subtitle: Multilayer PCB Lamination, Micro-Vias & Solid-State Peltier Cooling
+badge_left: TRACK C // REALM 2.2 + ABSTRACT H-3
+badge_mid: STANDARDS: ISO 80000-4 & 5 • IPC-2221 • IEEE
+badge_right: FOURIER HEAT: q = -k∇T
+primary_hex: #0d9488
+accent_hex: #f59e0b
+bg_hex: #041014
+footer_nav: ← 2.1 Electrical Engineering | Current: 2.2 Mechanical & Thermal | Next: 2.3 Computer Architecture →
+
+[THESIS]
+Pairing Bismuth Telluride (Bi2Te3) Peltier thermoelectric coolers with high-conductivity copper-gallium thermal spreaders and PID PWM governors eliminates mechanical fan turbulence while maintaining steady-state junction temperatures below 65 C.
+
+[EQUATIONS]
+01. FOURIER LAW OF THERMAL CONDUCTION | q = -k ∇T  |  R_th = ΔT / P_dissipated
+02. PELTIER SEEBECK HEAT PUMPING | Q_c = α I T_c - 0.5 I² R - K ΔT
+03. REYNOLDS LAMINAR BOUNDARY | Re = ρ v L / μ < 2300 (Zero Fan Vortex Shedding)
+
+[GATES]
+GATE: [ STATE q0: PASSIVE CONDUCTION BASELINE ] | ACTION: ENGAGE PELTIER PID LOOP
+q0 (PWM = 0%):   Passive Al heatsink | T_junction = 78.4 C | Thermal throttling active
+q1 (PWM = 62%):  Bi2Te3 active pump | T_junction = 54.1 C | Laminar natural convection
+
+GATE: [ STATE q1: MULTILAYER PCB STACKUP ] | ACTION: INSPECT IPC-2221 THERMAL VIAS
+Layer 1 (Top):    2 oz Cu Signal + Thermal Relief Pads
+Layer 2 (GND):    Solid Reference Plane (Low-Inductance Return)
+Layer 3 (Core):   FR-4 High-Tg (170 C) Dielectric + 0.3 mm Laser Micro-Vias
+
+[ISOMORPHISMS]
+Abstract 0.1 (Meniscus ∂Ω) | Solid-State Bi2Te3 Peltier Junction | Boundary flux continuity: -k₁(∂T₁/∂n) = -k₂(∂T₂/∂n)
+Abstract 0.2 (Laminar Re < 2300) | Fanless Solid-State Chassis | Elimination of Navier–Stokes advection (u·∇)u turbulence
+Article II (Enthalpy H = U + PV) | Thermoelectric Carnot COP | First Law energy balance Q_h = Q_c + I²R + α I ΔT
+
+[TREE]
+2.2 MECHANICAL, THERMAL & MANUFACTURING ENGINEERING (ISO 80000-4 / IPC-2221)
+├── 2.2.1 Continuum Solid Mechanics & Stress Tensors (σ = Eε, Von Mises Yield)
+├── 2.2.2 Conductive & Thermoelectric Heat Transfer (Abstract H-3: Peltier Bi2Te3)
+├── 2.2.3 Multilayer PCB Lamination & Micro-Via Fabrication (IPC-2221 / IPC-6012)
+└── 2.2.4 Precision CNC Tolerancing & Kinematic Enclosures (ISO 286 GD&T)
